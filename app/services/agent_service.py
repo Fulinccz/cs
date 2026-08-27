@@ -3,7 +3,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from app.models.schemas import AgentRequest, AgentResponse
+from agent_evaluator.app.models.schemas import AgentRequest, AgentResponse
 
 
 class AgentService:

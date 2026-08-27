@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "run_id": "633f08d164dd",
+    "started_at": "2026-08-27 08:45:24.128037",
+    "finished_at": "2026-08-27 08:45:24.129637",
+    "dataset_path": "/Users/bytedance/cs/agent_evaluator/eval/golden.json",
+    "total_samples": 1,
+    "total_provider_runs": 1,
+    "ranking_mode": "balanced",
+    "allow_no_ground_truth": false,
+    "leaderboard": [
+      {
+        "provider": "openai_whisper",
+        "total_samples": 1,
+        "succeeded_samples": 0,
+        "failed_samples": 1,
+        "aggregate_metrics": {
+          "success_rate": 0.0,
+          "ground_truth_coverage": 0.0,
+          "avg_wer": 0.0,
+          "avg_cer": 0.0,
+          "avg_accuracy": 0.0,
+          "avg_proxy_text_score": 0.0,
+          "avg_ttft_ms": 0.0,
+          "p95_ttft_ms": 0.0,
+          "p99_ttft_ms": 0.0,
+          "avg_total_processing_time_ms": 0.0,
+          "p95_total_processing_time_ms": 0.0,
+          "p99_total_processing_time_ms": 0.0,
+          "avg_cost_usd": 0.0,
+          "avg_realtime_factor": 0.0,
+          "no_ground_truth_samples": 0.0
+        },
+        "rank_score": 30.0
+      }
+    ],
+    "results_path": "/Users/bytedance/cs/agent_evaluator/eval/results/stt_eval_run_633f08d164dd.json"
+  },
+  "samples": [
+    {
+      "sample_id": "audio_001",
+      "provider": "openai_whisper",
+      "audio_path": "eval/sample_audio/demo_1.wav",
+      "ground_truth": "hello world this is a noisy dictation sample",
+      "predicted_transcript": "",
+      "status": "error",
+      "error_type": "invalid_request",
+      "error_message": "OPENAI_API_KEY is not set",
+      "metrics": {
+        "wer": 1.0,
+        "cer": 1.0,
+        "accuracy": 0.0,
+        "proxy_text_score": 0.0,
+        "time_to_first_token_ms": 0.0,
+        "total_processing_time_ms": 0.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 0.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "medium",
+        "format": "wav",
+        "scenario": "dictation"
+      }
+    }
+  ]
+}

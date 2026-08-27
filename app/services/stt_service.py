@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import os
 import time
 from pathlib import Path
@@ -7,12 +8,10 @@ from typing import Any
 
 import httpx
 
-from app.models.schemas import STTRequest, STTResponse
-from app.utils.audio_utils import (
-    get_audio_duration_seconds,
-    is_supported_audio_format,
-    resolve_audio_path,
-)
+from agent_evaluator.app.models.schemas import STTRequest, STTResponse
+from agent_evaluator.app.utils.audio_utils import AudioValidationError, get_audio_duration_seconds, validate_audio_file
+
+logger = logging.getLogger(__name__)
 
 
 class STTService:
@@ -20,29 +19,64 @@ class STTService:
 
     def __init__(self) -> None:
         self.timeout_seconds = float(os.getenv("STT_HTTP_TIMEOUT_SECONDS", "60"))
+        self.max_retries = int(os.getenv("STT_MAX_RETRIES", "1"))
+        self.retry_backoff_seconds = float(os.getenv("STT_RETRY_BACKOFF_SECONDS", "0.25"))
 
     def transcribe(self, request: STTRequest) -> STTResponse:
-        audio_path = resolve_audio_path(request.audio_path)
-        if not audio_path.exists():
-            raise FileNotFoundError(f"Audio file not found: {audio_path}")
-        if not is_supported_audio_format(str(audio_path)):
-            raise ValueError(f"Unsupported audio format: {audio_path.suffix}")
-
+        logger.info("transcribe.start provider=%s audio_path=%s", request.provider, request.audio_path)
+        audio_info = validate_audio_file(request.audio_path)
+        audio_path = audio_info["resolved_path"]
         audio_duration = get_audio_duration_seconds(str(audio_path))
         provider = request.provider
         normalized_request = request.model_copy(update={"audio_path": str(audio_path)})
 
         if provider == "mock_fast":
-            return self._mock_fast(normalized_request, audio_duration)
-        if provider == "mock_accurate":
-            return self._mock_accurate(normalized_request, audio_duration)
-        if provider == "openai_whisper":
-            return self._transcribe_openai(normalized_request, audio_duration)
-        if provider == "deepgram":
-            return self._transcribe_deepgram(normalized_request, audio_duration)
-        raise ValueError(f"Unsupported provider: {provider}")
+            response = self._mock_fast(normalized_request, audio_duration, audio_info)
+        elif provider == "mock_accurate":
+            response = self._mock_accurate(normalized_request, audio_duration, audio_info)
+        elif provider == "openai_whisper":
+            response = self._transcribe_openai(normalized_request, audio_duration, audio_info)
+        elif provider == "deepgram":
+            response = self._transcribe_deepgram(normalized_request, audio_duration, audio_info)
+        else:
+            raise ValueError(f"Unsupported provider: {provider}")
 
-    def _mock_fast(self, request: STTRequest, audio_duration: float | None) -> STTResponse:
+        logger.info(
+            "transcribe.success provider=%s audio_path=%s total_ms=%s",
+            request.provider,
+            request.audio_path,
+            response.total_processing_time_ms,
+        )
+        return response
+
+    def classify_error(self, exc: Exception) -> str:
+        if isinstance(exc, FileNotFoundError):
+            return "file_not_found"
+        if isinstance(exc, AudioValidationError):
+            return "invalid_audio"
+        if isinstance(exc, httpx.TimeoutException):
+            return "timeout"
+        if isinstance(exc, httpx.HTTPStatusError):
+            status_code = exc.response.status_code
+            if status_code == 401:
+                return "auth_error"
+            if status_code == 429:
+                return "rate_limit"
+            if 500 <= status_code < 600:
+                return "provider_server_error"
+            return "provider_http_error"
+        if isinstance(exc, httpx.HTTPError):
+            return "provider_network_error"
+        if isinstance(exc, ValueError):
+            return "invalid_request"
+        return "unknown"
+
+    def _mock_fast(
+        self,
+        request: STTRequest,
+        audio_duration: float | None,
+        audio_info: dict[str, Any],
+    ) -> STTResponse:
         truth = str(request.metadata.get("ground_truth", ""))
         degraded = self._drop_every_nth_word(truth, n=4) or truth[:40]
         return STTResponse(
@@ -53,10 +87,15 @@ class STTService:
             audio_duration_seconds=audio_duration,
             estimated_cost_usd=self._estimate_cost(audio_duration, 0.003),
             ttft_source="estimated",
-            raw_response={"mode": "mock_fast", "audio_path": request.audio_path},
+            raw_response={"mode": "mock_fast", "audio_path": request.audio_path, **audio_info},
         )
 
-    def _mock_accurate(self, request: STTRequest, audio_duration: float | None) -> STTResponse:
+    def _mock_accurate(
+        self,
+        request: STTRequest,
+        audio_duration: float | None,
+        audio_info: dict[str, Any],
+    ) -> STTResponse:
         truth = str(request.metadata.get("ground_truth", ""))
         cleaned = " ".join(truth.split())
         return STTResponse(
@@ -67,10 +106,15 @@ class STTService:
             audio_duration_seconds=audio_duration,
             estimated_cost_usd=self._estimate_cost(audio_duration, 0.006),
             ttft_source="estimated",
-            raw_response={"mode": "mock_accurate", "audio_path": request.audio_path},
+            raw_response={"mode": "mock_accurate", "audio_path": request.audio_path, **audio_info},
         )
 
-    def _transcribe_openai(self, request: STTRequest, audio_duration: float | None) -> STTResponse:
+    def _transcribe_openai(
+        self,
+        request: STTRequest,
+        audio_duration: float | None,
+        audio_info: dict[str, Any],
+    ) -> STTResponse:
         api_key = os.getenv("OPENAI_API_KEY")
         if not api_key:
             raise ValueError("OPENAI_API_KEY is not set")
@@ -83,21 +127,10 @@ class STTService:
         if request.language:
             data["language"] = request.language
 
-        start = time.perf_counter()
-        with audio_path.open("rb") as audio_file:
-            files = {
-                "file": (audio_path.name, audio_file, self._guess_content_type(audio_path.suffix)),
-            }
-            with httpx.Client(timeout=self.timeout_seconds) as client:
-                response = client.post(
-                    "https://api.openai.com/v1/audio/transcriptions",
-                    headers=headers,
-                    data=data,
-                    files=files,
-                )
-        elapsed_ms = (time.perf_counter() - start) * 1000
-        response.raise_for_status()
-        payload = response.json()
+        response, payload, elapsed_ms, attempts = self._post_with_retries(
+            provider_name="openai",
+            request_callable=lambda client: self._call_openai(client, audio_path, headers, data),
+        )
         transcript = str(payload.get("text", "")).strip()
         ttft_ms = self._estimate_ttft_from_total(elapsed_ms)
         return STTResponse(
@@ -113,10 +146,17 @@ class STTService:
                 "model": data["model"],
                 "http_status": response.status_code,
                 "response": payload,
+                "attempts": attempts,
+                **audio_info,
             },
         )
 
-    def _transcribe_deepgram(self, request: STTRequest, audio_duration: float | None) -> STTResponse:
+    def _transcribe_deepgram(
+        self,
+        request: STTRequest,
+        audio_duration: float | None,
+        audio_info: dict[str, Any],
+    ) -> STTResponse:
         api_key = os.getenv("DEEPGRAM_API_KEY")
         if not api_key:
             raise ValueError("DEEPGRAM_API_KEY is not set")
@@ -134,18 +174,10 @@ class STTService:
             "Content-Type": self._guess_content_type(audio_path.suffix),
         }
 
-        start = time.perf_counter()
-        with audio_path.open("rb") as audio_file:
-            with httpx.Client(timeout=self.timeout_seconds) as client:
-                response = client.post(
-                    "https://api.deepgram.com/v1/listen",
-                    headers=headers,
-                    params=params,
-                    content=audio_file.read(),
-                )
-        elapsed_ms = (time.perf_counter() - start) * 1000
-        response.raise_for_status()
-        payload = response.json()
+        response, payload, elapsed_ms, attempts = self._post_with_retries(
+            provider_name="deepgram",
+            request_callable=lambda client: self._call_deepgram(client, audio_path, headers, params),
+        )
         transcript = self._extract_deepgram_transcript(payload)
         ttft_ms = self._estimate_ttft_from_total(elapsed_ms)
         return STTResponse(
@@ -161,8 +193,75 @@ class STTService:
                 "model": params["model"],
                 "http_status": response.status_code,
                 "response": payload,
+                "attempts": attempts,
+                **audio_info,
             },
         )
+
+    def _post_with_retries(self, provider_name: str, request_callable: Any) -> tuple[httpx.Response, dict[str, Any], float, int]:
+        last_error: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            start = time.perf_counter()
+            try:
+                with httpx.Client(timeout=self.timeout_seconds) as client:
+                    response = request_callable(client)
+                elapsed_ms = (time.perf_counter() - start) * 1000
+                response.raise_for_status()
+                payload = response.json()
+                return response, payload, elapsed_ms, attempt + 1
+            except (httpx.HTTPError, ValueError) as exc:
+                last_error = exc
+                logger.warning(
+                    "transcribe.retry provider=%s attempt=%s error_type=%s error=%s",
+                    provider_name,
+                    attempt + 1,
+                    self.classify_error(exc),
+                    exc,
+                )
+                if attempt >= self.max_retries:
+                    break
+                time.sleep(self.retry_backoff_seconds * (attempt + 1))
+        logger.error(
+            "transcribe.failed provider=%s attempts=%s error_type=%s error=%s",
+            provider_name,
+            self.max_retries + 1,
+            self.classify_error(last_error) if last_error else "unknown",
+            last_error,
+        )
+        raise RuntimeError(f"{provider_name} transcription failed after retries: {last_error}") from last_error
+
+    def _call_openai(
+        self,
+        client: httpx.Client,
+        audio_path: Path,
+        headers: dict[str, str],
+        data: dict[str, Any],
+    ) -> httpx.Response:
+        with audio_path.open("rb") as audio_file:
+            files = {
+                "file": (audio_path.name, audio_file, self._guess_content_type(audio_path.suffix)),
+            }
+            return client.post(
+                "https://api.openai.com/v1/audio/transcriptions",
+                headers=headers,
+                data=data,
+                files=files,
+            )
+
+    def _call_deepgram(
+        self,
+        client: httpx.Client,
+        audio_path: Path,
+        headers: dict[str, str],
+        params: dict[str, Any],
+    ) -> httpx.Response:
+        with audio_path.open("rb") as audio_file:
+            return client.post(
+                "https://api.deepgram.com/v1/listen",
+                headers=headers,
+                params=params,
+                content=audio_file.read(),
+            )
 
     @staticmethod
     def _extract_deepgram_transcript(payload: dict[str, Any]) -> str:

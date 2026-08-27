@@ -1,0 +1,239 @@
+{
+  "summary": {
+    "run_id": "6819f3148e53",
+    "started_at": "2026-08-27 08:34:22.636301",
+    "finished_at": "2026-08-27 08:34:22.640352",
+    "dataset_path": "/Users/bytedance/cs/agent_evaluator/eval/golden.json",
+    "total_samples": 3,
+    "total_provider_runs": 6,
+    "ranking_mode": "realtime",
+    "allow_no_ground_truth": false,
+    "leaderboard": [
+      {
+        "provider": "mock_fast",
+        "total_samples": 3,
+        "succeeded_samples": 3,
+        "failed_samples": 0,
+        "aggregate_metrics": {
+          "success_rate": 1.0,
+          "ground_truth_coverage": 1.0,
+          "avg_wer": 0.222222,
+          "avg_cer": 0.225405,
+          "avg_accuracy": 0.777778,
+          "avg_proxy_text_score": 0.898896,
+          "avg_ttft_ms": 140.0,
+          "p95_ttft_ms": 140.0,
+          "p99_ttft_ms": 140.0,
+          "avg_total_processing_time_ms": 420.0,
+          "p95_total_processing_time_ms": 420.0,
+          "p99_total_processing_time_ms": 420.0,
+          "avg_cost_usd": 8e-05,
+          "avg_realtime_factor": 0.265278,
+          "no_ground_truth_samples": 0.0
+        },
+        "rank_score": 86.95
+      },
+      {
+        "provider": "mock_accurate",
+        "total_samples": 3,
+        "succeeded_samples": 3,
+        "failed_samples": 0,
+        "aggregate_metrics": {
+          "success_rate": 1.0,
+          "ground_truth_coverage": 1.0,
+          "avg_wer": 0.0,
+          "avg_cer": 0.0,
+          "avg_accuracy": 1.0,
+          "avg_proxy_text_score": 0.983333,
+          "avg_ttft_ms": 280.0,
+          "p95_ttft_ms": 280.0,
+          "p99_ttft_ms": 280.0,
+          "avg_total_processing_time_ms": 950.0,
+          "p95_total_processing_time_ms": 950.0,
+          "p99_total_processing_time_ms": 950.0,
+          "avg_cost_usd": 0.00016,
+          "avg_realtime_factor": 0.600033,
+          "no_ground_truth_samples": 0.0
+        },
+        "rank_score": 82.6167
+      }
+    ],
+    "results_path": "eval/results/stt_eval_run_6819f3148e53.json"
+  },
+  "samples": [
+    {
+      "sample_id": "audio_001",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_1.wav",
+      "ground_truth": "hello world this is a noisy dictation sample",
+      "predicted_transcript": "hello world this is a noisy dictation sample",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 1.0,
+        "time_to_first_token_ms": 280.0,
+        "total_processing_time_ms": 950.0,
+        "estimated_cost_usd": 0.00014,
+        "realtime_factor": 0.678571,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "medium",
+        "format": "wav",
+        "scenario": "dictation",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "audio_002",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_2.wav",
+      "ground_truth": "the capital of france is paris",
+      "predicted_transcript": "the capital of france is paris",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 0.95,
+        "time_to_first_token_ms": 280.0,
+        "total_processing_time_ms": 950.0,
+        "estimated_cost_usd": 0.00016,
+        "realtime_factor": 0.59375,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "low",
+        "format": "wav",
+        "scenario": "knowledge",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "audio_003",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_3.wav",
+      "ground_truth": "speech recognition should balance accuracy speed and cost",
+      "predicted_transcript": "speech recognition should balance accuracy speed and cost",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 1.0,
+        "time_to_first_token_ms": 280.0,
+        "total_processing_time_ms": 950.0,
+        "estimated_cost_usd": 0.00018,
+        "realtime_factor": 0.527778,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "high",
+        "format": "wav",
+        "scenario": "product_pitch",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "audio_001",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_1.wav",
+      "ground_truth": "hello world this is a noisy dictation sample",
+      "predicted_transcript": "hello world this a noisy dictation",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.216216,
+        "accuracy": 0.75,
+        "proxy_text_score": 0.898571,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 7e-05,
+        "realtime_factor": 0.3,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "medium",
+        "format": "wav",
+        "scenario": "dictation",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "audio_002",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_2.wav",
+      "ground_truth": "the capital of france is paris",
+      "predicted_transcript": "the capital of is paris",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.166667,
+        "cer": 0.24,
+        "accuracy": 0.833333,
+        "proxy_text_score": 0.869545,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 8e-05,
+        "realtime_factor": 0.2625,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "low",
+        "format": "wav",
+        "scenario": "knowledge",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "audio_003",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_3.wav",
+      "ground_truth": "speech recognition should balance accuracy speed and cost",
+      "predicted_transcript": "speech recognition should accuracy speed and",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.22,
+        "accuracy": 0.75,
+        "proxy_text_score": 0.928571,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 9e-05,
+        "realtime_factor": 0.233333,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "high",
+        "format": "wav",
+        "scenario": "product_pitch",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    }
+  ]
+}

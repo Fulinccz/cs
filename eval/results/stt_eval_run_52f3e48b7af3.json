@@ -1,0 +1,125 @@
+{
+  "summary": {
+    "run_id": "52f3e48b7af3",
+    "started_at": "2026-08-27 08:40:18.879208",
+    "finished_at": "2026-08-27 08:40:18.880646",
+    "dataset_path": "/Users/bytedance/cs/agent_evaluator/eval/sample_cases/no_ground_truth_mock.json",
+    "total_samples": 3,
+    "total_provider_runs": 3,
+    "ranking_mode": "accuracy",
+    "allow_no_ground_truth": true,
+    "leaderboard": [
+      {
+        "provider": "mock_fast",
+        "total_samples": 3,
+        "succeeded_samples": 3,
+        "failed_samples": 0,
+        "aggregate_metrics": {
+          "success_rate": 1.0,
+          "ground_truth_coverage": 0.0,
+          "avg_wer": 0.0,
+          "avg_cer": 0.0,
+          "avg_accuracy": 0.0,
+          "avg_proxy_text_score": 0.0,
+          "avg_ttft_ms": 140.0,
+          "p95_ttft_ms": 140.0,
+          "p99_ttft_ms": 140.0,
+          "avg_total_processing_time_ms": 420.0,
+          "p95_total_processing_time_ms": 420.0,
+          "p99_total_processing_time_ms": 420.0,
+          "avg_cost_usd": 2.3e-05,
+          "avg_realtime_factor": 0.1,
+          "no_ground_truth_samples": 3.0
+        },
+        "rank_score": 37.085
+      }
+    ],
+    "results_path": "eval/results/stt_eval_run_52f3e48b7af3.json"
+  },
+  "samples": [
+    {
+      "sample_id": "ngt_001",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_1.wav",
+      "ground_truth": "",
+      "predicted_transcript": "",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 0.0,
+        "proxy_text_score": 0.0,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 7e-05,
+        "realtime_factor": 0.3,
+        "has_ground_truth": 0.0
+      },
+      "metadata": {
+        "format": "wav",
+        "scenario": "dictation",
+        "note": "no ground truth benchmark",
+        "ttft_source": "estimated",
+        "has_ground_truth": false
+      }
+    },
+    {
+      "sample_id": "ngt_002",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_1.mp3",
+      "ground_truth": "",
+      "predicted_transcript": "",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 0.0,
+        "proxy_text_score": 0.0,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 0.0
+      },
+      "metadata": {
+        "format": "mp3",
+        "scenario": "dictation",
+        "note": "no ground truth benchmark",
+        "ttft_source": "estimated",
+        "has_ground_truth": false
+      }
+    },
+    {
+      "sample_id": "ngt_003",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_2.webm",
+      "ground_truth": "",
+      "predicted_transcript": "",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 0.0,
+        "proxy_text_score": 0.0,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 0.0
+      },
+      "metadata": {
+        "format": "webm",
+        "scenario": "browser_upload",
+        "note": "no ground truth benchmark",
+        "ttft_source": "estimated",
+        "has_ground_truth": false
+      }
+    }
+  ]
+}

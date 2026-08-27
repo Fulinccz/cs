@@ -1,0 +1,421 @@
+{
+  "summary": {
+    "run_id": "d41912aa32c8",
+    "started_at": "2026-08-27 08:29:44.108827",
+    "finished_at": "2026-08-27 08:29:44.119011",
+    "dataset_path": "/Users/bytedance/cs/agent_evaluator/eval/sample_cases/full_chain_mock.json",
+    "total_samples": 6,
+    "total_provider_runs": 12,
+    "ranking_mode": "realtime",
+    "allow_no_ground_truth": false,
+    "leaderboard": [
+      {
+        "provider": "mock_fast",
+        "total_samples": 6,
+        "succeeded_samples": 5,
+        "failed_samples": 1,
+        "aggregate_metrics": {
+          "success_rate": 0.833333,
+          "ground_truth_coverage": 0.833333,
+          "avg_wer": 0.233333,
+          "avg_cer": 0.222486,
+          "avg_accuracy": 0.766667,
+          "avg_proxy_text_score": 0.904766,
+          "avg_ttft_ms": 140.0,
+          "p95_ttft_ms": 140.0,
+          "p99_ttft_ms": 140.0,
+          "avg_total_processing_time_ms": 420.0,
+          "p95_total_processing_time_ms": 420.0,
+          "p99_total_processing_time_ms": 420.0,
+          "avg_cost_usd": 1.4e-05,
+          "avg_realtime_factor": 0.06,
+          "no_ground_truth_samples": 0.0
+        },
+        "rank_score": 82.9205
+      },
+      {
+        "provider": "mock_accurate",
+        "total_samples": 6,
+        "succeeded_samples": 5,
+        "failed_samples": 1,
+        "aggregate_metrics": {
+          "success_rate": 0.833333,
+          "ground_truth_coverage": 0.833333,
+          "avg_wer": 0.0,
+          "avg_cer": 0.0,
+          "avg_accuracy": 1.0,
+          "avg_proxy_text_score": 0.99,
+          "avg_ttft_ms": 280.0,
+          "p95_ttft_ms": 280.0,
+          "p99_ttft_ms": 280.0,
+          "avg_total_processing_time_ms": 950.0,
+          "p95_total_processing_time_ms": 950.0,
+          "p99_total_processing_time_ms": 950.0,
+          "avg_cost_usd": 2.8e-05,
+          "avg_realtime_factor": 0.135714,
+          "no_ground_truth_samples": 0.0
+        },
+        "rank_score": 79.1433
+      }
+    ],
+    "results_path": "/Users/bytedance/cs/agent_evaluator/eval/results/stt_eval_run_d41912aa32c8.json"
+  },
+  "samples": [
+    {
+      "sample_id": "full_chain_001",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_1.wav",
+      "ground_truth": "hello world this is a noisy dictation sample",
+      "predicted_transcript": "hello world this is a noisy dictation sample",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 1.0,
+        "time_to_first_token_ms": 280.0,
+        "total_processing_time_ms": 950.0,
+        "estimated_cost_usd": 0.00014,
+        "realtime_factor": 0.678571,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "medium",
+        "format": "wav",
+        "scenario": "dictation",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_002",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_1.mp3",
+      "ground_truth": "hello world this is a noisy dictation sample",
+      "predicted_transcript": "hello world this is a noisy dictation sample",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 1.0,
+        "time_to_first_token_ms": 280.0,
+        "total_processing_time_ms": 950.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "medium",
+        "format": "mp3",
+        "scenario": "dictation",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_003",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_2.webm",
+      "ground_truth": "the capital of france is paris",
+      "predicted_transcript": "the capital of france is paris",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 0.95,
+        "time_to_first_token_ms": 280.0,
+        "total_processing_time_ms": 950.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "low",
+        "format": "webm",
+        "scenario": "knowledge",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_004",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_3.flac",
+      "ground_truth": "speech recognition should balance accuracy speed and cost",
+      "predicted_transcript": "speech recognition should balance accuracy speed and cost",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 1.0,
+        "time_to_first_token_ms": 280.0,
+        "total_processing_time_ms": 950.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "high",
+        "format": "flac",
+        "scenario": "product_pitch",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_005",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_3.ogg",
+      "ground_truth": "speech recognition should balance accuracy speed and cost",
+      "predicted_transcript": "speech recognition should balance accuracy speed and cost",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 1.0,
+        "time_to_first_token_ms": 280.0,
+        "total_processing_time_ms": 950.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "high",
+        "format": "ogg",
+        "scenario": "product_pitch",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_006",
+      "provider": "mock_accurate",
+      "audio_path": "eval/sample_audio/demo_missing.wav",
+      "ground_truth": "this sample is intentionally missing to test error handling",
+      "predicted_transcript": "",
+      "status": "error",
+      "error_type": "file_not_found",
+      "error_message": "Audio file not found: /Users/bytedance/cs/agent_evaluator/eval/sample_audio/demo_missing.wav",
+      "metrics": {
+        "wer": 1.0,
+        "cer": 1.0,
+        "accuracy": 0.0,
+        "proxy_text_score": 0.0,
+        "time_to_first_token_ms": 0.0,
+        "total_processing_time_ms": 0.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 0.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "unknown",
+        "format": "wav",
+        "scenario": "error_path",
+        "batch": "full_chain_mock"
+      }
+    },
+    {
+      "sample_id": "full_chain_001",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_1.wav",
+      "ground_truth": "hello world this is a noisy dictation sample",
+      "predicted_transcript": "hello world this a noisy dictation",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.216216,
+        "accuracy": 0.75,
+        "proxy_text_score": 0.898571,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 7e-05,
+        "realtime_factor": 0.3,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "medium",
+        "format": "wav",
+        "scenario": "dictation",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_002",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_1.mp3",
+      "ground_truth": "hello world this is a noisy dictation sample",
+      "predicted_transcript": "hello world this a noisy dictation",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.216216,
+        "accuracy": 0.75,
+        "proxy_text_score": 0.898571,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "medium",
+        "format": "mp3",
+        "scenario": "dictation",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_003",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_2.webm",
+      "ground_truth": "the capital of france is paris",
+      "predicted_transcript": "the capital of is paris",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.166667,
+        "cer": 0.24,
+        "accuracy": 0.833333,
+        "proxy_text_score": 0.869545,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "low",
+        "format": "webm",
+        "scenario": "knowledge",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_004",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_3.flac",
+      "ground_truth": "speech recognition should balance accuracy speed and cost",
+      "predicted_transcript": "speech recognition should accuracy speed and",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.22,
+        "accuracy": 0.75,
+        "proxy_text_score": 0.928571,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "high",
+        "format": "flac",
+        "scenario": "product_pitch",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_005",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_3.ogg",
+      "ground_truth": "speech recognition should balance accuracy speed and cost",
+      "predicted_transcript": "speech recognition should accuracy speed and",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.22,
+        "accuracy": 0.75,
+        "proxy_text_score": 0.928571,
+        "time_to_first_token_ms": 140.0,
+        "total_processing_time_ms": 420.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "high",
+        "format": "ogg",
+        "scenario": "product_pitch",
+        "batch": "full_chain_mock",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "full_chain_006",
+      "provider": "mock_fast",
+      "audio_path": "eval/sample_audio/demo_missing.wav",
+      "ground_truth": "this sample is intentionally missing to test error handling",
+      "predicted_transcript": "",
+      "status": "error",
+      "error_type": "file_not_found",
+      "error_message": "Audio file not found: /Users/bytedance/cs/agent_evaluator/eval/sample_audio/demo_missing.wav",
+      "metrics": {
+        "wer": 1.0,
+        "cer": 1.0,
+        "accuracy": 0.0,
+        "proxy_text_score": 0.0,
+        "time_to_first_token_ms": 0.0,
+        "total_processing_time_ms": 0.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 0.0
+      },
+      "metadata": {
+        "accent": "en-US",
+        "noise_level": "unknown",
+        "format": "wav",
+        "scenario": "error_path",
+        "batch": "full_chain_mock"
+      }
+    }
+  ]
+}

@@ -25,5 +25,6 @@ def test_full_chain_mock_dataset_exercises_success_and_error_paths() -> None:
     assert len(result.samples) == 12
     assert any(sample.status == 'error' for sample in result.samples)
     assert any(sample.status == 'success' for sample in result.samples)
+    assert any(sample.error_type == 'file_not_found' for sample in result.samples if sample.status == 'error')
     assert all(row.failed_samples >= 1 for row in result.summary.leaderboard)
     assert Path(result.summary.results_path).exists()

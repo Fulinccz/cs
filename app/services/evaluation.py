@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
-from app.models.schemas import (
+from agent_evaluator.app.models.schemas import (
     AudioSample,
     EvalRunResponse,
     EvalRunSummary,
@@ -15,10 +16,12 @@ from app.models.schemas import (
     STTRequest,
     SampleEvaluation,
 )
-from app.services.stt_service import STTService
-from app.utils.io_utils import save_json
-from app.utils.metrics import accuracy_from_wer, cer, realtime_factor, wer
-from app.utils.text_metrics import token_f1
+from agent_evaluator.app.services.stt_service import STTService
+from agent_evaluator.app.utils.io_utils import save_json
+from agent_evaluator.app.utils.metrics import accuracy_from_wer, cer, realtime_factor, wer
+from agent_evaluator.app.utils.text_metrics import token_f1
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -63,6 +66,14 @@ class EvaluationService:
                 },
             )
         except Exception as exc:
+            error_type = self.stt_service.classify_error(exc)
+            logger.warning(
+                "evaluate.sample_failed provider=%s sample_id=%s error_type=%s error=%s",
+                provider,
+                sample.sample_id,
+                error_type,
+                exc,
+            )
             return SampleEvaluation(
                 sample_id=sample.sample_id,
                 provider=provider,
@@ -70,6 +81,7 @@ class EvaluationService:
                 ground_truth=sample.ground_truth,
                 predicted_transcript="",
                 status="error",
+                error_type=error_type,
                 error_message=str(exc),
                 metrics={
                     "wer": 1.0,
@@ -98,6 +110,14 @@ class EvaluationService:
         started_at = datetime.utcnow()
         run_id = uuid4().hex[:12]
         sample_results: list[SampleEvaluation] = []
+        logger.info(
+            "evaluate.run_start run_id=%s providers=%s total_samples=%s ranking_mode=%s max_concurrency=%s",
+            run_id,
+            providers,
+            len(samples),
+            ranking_mode.value,
+            max_concurrency,
+        )
 
         with ThreadPoolExecutor(max_workers=max_concurrency) as executor:
             futures = [
@@ -132,6 +152,12 @@ class EvaluationService:
         )
         response = EvalRunResponse(summary=summary, samples=sample_results)
         save_json(results_path, response.model_dump())
+        logger.info(
+            "evaluate.run_complete run_id=%s results_path=%s failed_rows=%s",
+            run_id,
+            results_path,
+            sum(1 for row in sample_results if row.status == "error"),
+        )
         return response
 
     def _build_leaderboard(
@@ -159,8 +185,10 @@ class EvaluationService:
                 "avg_proxy_text_score": self._safe_average(successful_rows, "proxy_text_score"),
                 "avg_ttft_ms": self._safe_average(successful_rows, "time_to_first_token_ms", 3),
                 "p95_ttft_ms": self._percentile(successful_rows, "time_to_first_token_ms", 0.95),
+                "p99_ttft_ms": self._percentile(successful_rows, "time_to_first_token_ms", 0.99),
                 "avg_total_processing_time_ms": self._safe_average(successful_rows, "total_processing_time_ms", 3),
                 "p95_total_processing_time_ms": self._percentile(successful_rows, "total_processing_time_ms", 0.95),
+                "p99_total_processing_time_ms": self._percentile(successful_rows, "total_processing_time_ms", 0.99),
                 "avg_cost_usd": self._safe_average(successful_rows, "estimated_cost_usd", 6),
                 "avg_realtime_factor": self._safe_average(successful_rows, "realtime_factor", 6),
                 "no_ground_truth_samples": float(len(without_ground_truth)),

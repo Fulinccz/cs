@@ -53,6 +53,7 @@ class SampleEvaluation(BaseModel):
     ground_truth: str
     predicted_transcript: str
     status: Literal["success", "error"] = "success"
+    error_type: str | None = None
     error_message: str | None = None
     metrics: dict[str, float]
     metadata: dict[str, Any] = Field(default_factory=dict)
@@ -75,6 +76,8 @@ class EvalRunRequest(BaseModel):
     limit: int | None = None
     output_dir: str | None = None
     max_concurrency: int = Field(default=4, ge=1, le=32)
+    provider_timeout_seconds: float | None = Field(default=None, gt=0)
+    max_retries: int | None = Field(default=None, ge=0, le=5)
     ranking_mode: RankingMode = RankingMode.BALANCED
     allow_no_ground_truth: bool = False
 

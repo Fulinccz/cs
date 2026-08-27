@@ -23,6 +23,7 @@ def test_evaluate_dataset_produces_leaderboard_and_status() -> None:
     assert len(result.summary.leaderboard) == 2
     assert all(sample.status in {'success', 'error'} for sample in result.samples)
     assert all('success_rate' in row.aggregate_metrics for row in result.summary.leaderboard)
+    assert all('p99_total_processing_time_ms' in row.aggregate_metrics for row in result.summary.leaderboard)
 
 
 

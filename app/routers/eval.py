@@ -2,18 +2,17 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.models.schemas import EvalRunRequest, EvalRunResponse, STTRequest, STTResponse
-from app.services.evaluation import EvaluationService
-from app.services.stt_service import STTService
-from app.utils.io_utils import DEFAULT_RESULTS_DIR, load_dataset
+from agent_evaluator.app.models.schemas import EvalRunRequest, EvalRunResponse, STTRequest, STTResponse
+from agent_evaluator.app.services.evaluation import EvaluationService
+from agent_evaluator.app.services.stt_service import STTService
+from agent_evaluator.app.utils.io_utils import DEFAULT_RESULTS_DIR, load_dataset
 
 router = APIRouter(prefix="/eval", tags=["eval"])
-stt_service = STTService()
-evaluation_service = EvaluationService(stt_service=stt_service)
 
 
 @router.post("/transcribe", response_model=STTResponse)
 def transcribe(request: STTRequest) -> STTResponse:
+    stt_service = STTService()
     return stt_service.transcribe(request)
 
 
@@ -22,6 +21,14 @@ def run_eval(request: EvalRunRequest) -> EvalRunResponse:
     samples, dataset_path = load_dataset(request.dataset_path)
     if request.limit is not None:
         samples = samples[: request.limit]
+
+    stt_service = STTService()
+    if request.provider_timeout_seconds is not None:
+        stt_service.timeout_seconds = request.provider_timeout_seconds
+    if request.max_retries is not None:
+        stt_service.max_retries = request.max_retries
+
+    evaluation_service = EvaluationService(stt_service=stt_service)
     return evaluation_service.evaluate_dataset(
         providers=request.providers,
         samples=samples,

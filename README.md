@@ -112,7 +112,7 @@ cd agent_evaluator
 pip install -r requirements.txt
 cp .env.example .env
 # Edit .env and fill in your real API keys before using real providers.
-python3 eval/runner.py --providers mock_fast mock_accurate
+PYTHONPATH=$(pwd)/.. python3.11 eval/runner.py --providers mock_fast mock_accurate
 ./run_api.sh
 ./run_ui.sh
 ```
@@ -140,6 +140,9 @@ OPENAI_STT_MODEL=gpt-4o-mini-transcribe
 DEEPGRAM_API_KEY=your_deepgram_api_key
 DEEPGRAM_STT_MODEL=nova-2
 STT_HTTP_TIMEOUT_SECONDS=60
+STT_MAX_RETRIES=1
+STT_RETRY_BACKOFF_SECONDS=0.25
+STT_LOG_LEVEL=INFO
 ```
 
 Notes:

@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import argparse
 
-from app.models.schemas import RankingMode
-from app.services.evaluation import EvaluationService
-from app.services.stt_service import STTService
-from app.utils.io_utils import DEFAULT_RESULTS_DIR, load_dataset
+from agent_evaluator.app.models.schemas import RankingMode
+from agent_evaluator.app.services.evaluation import EvaluationService
+from agent_evaluator.app.services.stt_service import STTService
+from agent_evaluator.app.utils.io_utils import DEFAULT_RESULTS_DIR, load_dataset
 
 
 
@@ -21,6 +21,8 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--output-dir", default=str(DEFAULT_RESULTS_DIR))
     parser.add_argument("--max-concurrency", type=int, default=4)
+    parser.add_argument("--provider-timeout-seconds", type=float, default=None)
+    parser.add_argument("--max-retries", type=int, default=None)
     parser.add_argument(
         "--ranking-mode",
         choices=[mode.value for mode in RankingMode],
@@ -33,7 +35,13 @@ def main() -> None:
     if args.limit is not None:
         samples = samples[: args.limit]
 
-    service = EvaluationService(stt_service=STTService())
+    stt_service = STTService()
+    if args.provider_timeout_seconds is not None:
+        stt_service.timeout_seconds = args.provider_timeout_seconds
+    if args.max_retries is not None:
+        stt_service.max_retries = args.max_retries
+
+    service = EvaluationService(stt_service=stt_service)
     result = service.evaluate_dataset(
         providers=args.providers,
         samples=samples,
