@@ -1,0 +1,32 @@
+[
+  {
+    "sample_id": "ngt_001",
+    "audio_path": "eval/sample_audio/demo_1.wav",
+    "ground_truth": "",
+    "metadata": {
+      "format": "wav",
+      "scenario": "dictation",
+      "note": "no ground truth benchmark"
+    }
+  },
+  {
+    "sample_id": "ngt_002",
+    "audio_path": "eval/sample_audio/demo_1.mp3",
+    "ground_truth": "",
+    "metadata": {
+      "format": "mp3",
+      "scenario": "dictation",
+      "note": "no ground truth benchmark"
+    }
+  },
+  {
+    "sample_id": "ngt_003",
+    "audio_path": "eval/sample_audio/demo_2.webm",
+    "ground_truth": "",
+    "metadata": {
+      "format": "webm",
+      "scenario": "browser_upload",
+      "note": "no ground truth benchmark"
+    }
+  }
+]

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from agent_evaluator.app.models.schemas import RankingMode
 from agent_evaluator.app.services.evaluation import EvaluationService
 from agent_evaluator.app.services.stt_service import STTService
 from agent_evaluator.app.utils.io_utils import load_dataset
@@ -14,10 +15,13 @@ def test_full_chain_mock_dataset_exercises_success_and_error_paths() -> None:
         samples=samples,
         dataset_path=str(dataset_path),
         output_dir='eval/results',
+        max_concurrency=3,
+        ranking_mode=RankingMode.REALTIME,
     )
 
     assert result.summary.total_samples == 6
     assert result.summary.total_provider_runs == 12
+    assert result.summary.ranking_mode == RankingMode.REALTIME
     assert len(result.samples) == 12
     assert any(sample.status == 'error' for sample in result.samples)
     assert any(sample.status == 'success' for sample in result.samples)
