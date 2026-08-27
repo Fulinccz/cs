@@ -1,0 +1,26 @@
+[
+  {
+    "sample_id": "real_001",
+    "audio_path": "eval/sample_audio/test_1.m4a",
+    "ground_truth": "hello world this is a speech recognition benchmark demo",
+    "metadata": {
+      "accent": "unknown",
+      "noise_level": "unknown",
+      "format": "m4a",
+      "scenario": "dictation",
+      "source": "self_recorded"
+    }
+  },
+  {
+    "sample_id": "real_002",
+    "audio_path": "eval/sample_audio/test2.m4a",
+    "ground_truth": "TODO_REPLACE_WITH_TEST2_TRANSCRIPT",
+    "metadata": {
+      "accent": "unknown",
+      "noise_level": "unknown",
+      "format": "m4a",
+      "scenario": "dictation",
+      "source": "self_recorded"
+    }
+  }
+]

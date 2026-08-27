@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "run_id": "db64e3276c44",
+    "started_at": "2026-08-27 09:10:18.566533",
+    "finished_at": "2026-08-27 09:10:21.691100",
+    "dataset_path": "/Users/bytedance/cs/agent_evaluator/eval/sample_cases/real_provider_smoke.json",
+    "total_samples": 1,
+    "total_provider_runs": 1,
+    "ranking_mode": "balanced",
+    "allow_no_ground_truth": false,
+    "leaderboard": [
+      {
+        "provider": "openai_whisper",
+        "total_samples": 1,
+        "succeeded_samples": 1,
+        "failed_samples": 0,
+        "aggregate_metrics": {
+          "success_rate": 1.0,
+          "ground_truth_coverage": 1.0,
+          "avg_wer": 0.0,
+          "avg_cer": 0.0,
+          "avg_accuracy": 1.0,
+          "avg_proxy_text_score": 1.0,
+          "avg_ttft_ms": 1092.599,
+          "p95_ttft_ms": 1092.599,
+          "p99_ttft_ms": 1092.599,
+          "avg_total_processing_time_ms": 3121.712,
+          "p95_total_processing_time_ms": 3121.712,
+          "p99_total_processing_time_ms": 3121.712,
+          "avg_cost_usd": 0.0,
+          "avg_realtime_factor": 0.0,
+          "no_ground_truth_samples": 0.0
+        },
+        "rank_score": 75.0
+      }
+    ],
+    "results_path": "/Users/bytedance/cs/agent_evaluator/eval/results/stt_eval_run_db64e3276c44.json"
+  },
+  "samples": [
+    {
+      "sample_id": "real_001",
+      "provider": "openai_whisper",
+      "audio_path": "eval/sample_audio/test_1.m4a",
+      "ground_truth": "hello world this is a speech recognition benchmark demo",
+      "predicted_transcript": "Hello World, this is a speech recognition benchmark demo.",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 1.0,
+        "time_to_first_token_ms": 1092.599,
+        "total_processing_time_ms": 3121.712,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "unknown",
+        "noise_level": "unknown",
+        "format": "m4a",
+        "scenario": "dictation",
+        "source": "self_recorded",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    }
+  ]
+}

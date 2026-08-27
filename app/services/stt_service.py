@@ -14,6 +14,12 @@ from agent_evaluator.app.utils.audio_utils import AudioValidationError, get_audi
 logger = logging.getLogger(__name__)
 
 
+class ProviderRequestError(RuntimeError):
+    def __init__(self, message: str, error_type: str) -> None:
+        super().__init__(message)
+        self.error_type = error_type
+
+
 class STTService:
     """Unified wrapper for multiple STT providers."""
 
@@ -50,6 +56,8 @@ class STTService:
         return response
 
     def classify_error(self, exc: Exception) -> str:
+        if isinstance(exc, ProviderRequestError):
+            return exc.error_type
         if isinstance(exc, FileNotFoundError):
             return "file_not_found"
         if isinstance(exc, AudioValidationError):
@@ -228,7 +236,11 @@ class STTService:
             self.classify_error(last_error) if last_error else "unknown",
             last_error,
         )
-        raise RuntimeError(f"{provider_name} transcription failed after retries: {last_error}") from last_error
+        error_type = self.classify_error(last_error) if last_error else "unknown"
+        raise ProviderRequestError(
+            f"{provider_name} transcription failed after retries: {last_error}",
+            error_type=error_type,
+        ) from last_error
 
     def _call_openai(
         self,

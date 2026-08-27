@@ -1,0 +1,69 @@
+{
+  "summary": {
+    "run_id": "8cee10d4ddff",
+    "started_at": "2026-08-27 09:10:32.763807",
+    "finished_at": "2026-08-27 09:10:34.536857",
+    "dataset_path": "/Users/bytedance/cs/agent_evaluator/eval/sample_cases/real_provider_smoke.json",
+    "total_samples": 1,
+    "total_provider_runs": 1,
+    "ranking_mode": "balanced",
+    "allow_no_ground_truth": false,
+    "leaderboard": [
+      {
+        "provider": "deepgram",
+        "total_samples": 1,
+        "succeeded_samples": 0,
+        "failed_samples": 1,
+        "aggregate_metrics": {
+          "success_rate": 0.0,
+          "ground_truth_coverage": 0.0,
+          "avg_wer": 0.0,
+          "avg_cer": 0.0,
+          "avg_accuracy": 0.0,
+          "avg_proxy_text_score": 0.0,
+          "avg_ttft_ms": 0.0,
+          "p95_ttft_ms": 0.0,
+          "p99_ttft_ms": 0.0,
+          "avg_total_processing_time_ms": 0.0,
+          "p95_total_processing_time_ms": 0.0,
+          "p99_total_processing_time_ms": 0.0,
+          "avg_cost_usd": 0.0,
+          "avg_realtime_factor": 0.0,
+          "no_ground_truth_samples": 0.0
+        },
+        "rank_score": 30.0
+      }
+    ],
+    "results_path": "/Users/bytedance/cs/agent_evaluator/eval/results/stt_eval_run_8cee10d4ddff.json"
+  },
+  "samples": [
+    {
+      "sample_id": "real_001",
+      "provider": "deepgram",
+      "audio_path": "eval/sample_audio/test_1.m4a",
+      "ground_truth": "hello world this is a speech recognition benchmark demo",
+      "predicted_transcript": "",
+      "status": "error",
+      "error_type": "auth_error",
+      "error_message": "deepgram transcription failed after retries: Client error '401 Unauthorized' for url 'https://api.deepgram.com/v1/listen?model=nova-2&smart_format=true'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401",
+      "metrics": {
+        "wer": 1.0,
+        "cer": 1.0,
+        "accuracy": 0.0,
+        "proxy_text_score": 0.0,
+        "time_to_first_token_ms": 0.0,
+        "total_processing_time_ms": 0.0,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 0.0
+      },
+      "metadata": {
+        "accent": "unknown",
+        "noise_level": "unknown",
+        "format": "m4a",
+        "scenario": "dictation",
+        "source": "self_recorded"
+      }
+    }
+  ]
+}
