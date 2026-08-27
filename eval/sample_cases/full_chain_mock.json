@@ -1,0 +1,74 @@
+[
+  {
+    "sample_id": "full_chain_001",
+    "audio_path": "eval/sample_audio/demo_1.wav",
+    "ground_truth": "hello world this is a noisy dictation sample",
+    "metadata": {
+      "accent": "en-US",
+      "noise_level": "medium",
+      "format": "wav",
+      "scenario": "dictation",
+      "batch": "full_chain_mock"
+    }
+  },
+  {
+    "sample_id": "full_chain_002",
+    "audio_path": "eval/sample_audio/demo_1.mp3",
+    "ground_truth": "hello world this is a noisy dictation sample",
+    "metadata": {
+      "accent": "en-US",
+      "noise_level": "medium",
+      "format": "mp3",
+      "scenario": "dictation",
+      "batch": "full_chain_mock"
+    }
+  },
+  {
+    "sample_id": "full_chain_003",
+    "audio_path": "eval/sample_audio/demo_2.webm",
+    "ground_truth": "the capital of france is paris",
+    "metadata": {
+      "accent": "en-US",
+      "noise_level": "low",
+      "format": "webm",
+      "scenario": "knowledge",
+      "batch": "full_chain_mock"
+    }
+  },
+  {
+    "sample_id": "full_chain_004",
+    "audio_path": "eval/sample_audio/demo_3.flac",
+    "ground_truth": "speech recognition should balance accuracy speed and cost",
+    "metadata": {
+      "accent": "en-US",
+      "noise_level": "high",
+      "format": "flac",
+      "scenario": "product_pitch",
+      "batch": "full_chain_mock"
+    }
+  },
+  {
+    "sample_id": "full_chain_005",
+    "audio_path": "eval/sample_audio/demo_3.ogg",
+    "ground_truth": "speech recognition should balance accuracy speed and cost",
+    "metadata": {
+      "accent": "en-US",
+      "noise_level": "high",
+      "format": "ogg",
+      "scenario": "product_pitch",
+      "batch": "full_chain_mock"
+    }
+  },
+  {
+    "sample_id": "full_chain_006",
+    "audio_path": "eval/sample_audio/demo_missing.wav",
+    "ground_truth": "this sample is intentionally missing to test error handling",
+    "metadata": {
+      "accent": "en-US",
+      "noise_level": "unknown",
+      "format": "wav",
+      "scenario": "error_path",
+      "batch": "full_chain_mock"
+    }
+  }
+]
