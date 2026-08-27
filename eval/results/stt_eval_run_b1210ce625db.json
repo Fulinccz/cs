@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "run_id": "b1210ce625db",
+    "started_at": "2026-08-27 09:22:10.190609",
+    "finished_at": "2026-08-27 09:22:14.293835",
+    "dataset_path": "/Users/bytedance/cs/agent_evaluator/eval/sample_cases/real_provider_smoke.json",
+    "total_samples": 2,
+    "total_provider_runs": 2,
+    "ranking_mode": "balanced",
+    "allow_no_ground_truth": false,
+    "leaderboard": [
+      {
+        "provider": "openai_whisper",
+        "total_samples": 2,
+        "succeeded_samples": 2,
+        "failed_samples": 0,
+        "aggregate_metrics": {
+          "success_rate": 1.0,
+          "ground_truth_coverage": 1.0,
+          "avg_wer": 0.5,
+          "avg_cer": 0.5,
+          "avg_accuracy": 0.5,
+          "avg_proxy_text_score": 0.68,
+          "avg_ttft_ms": 717.253,
+          "p95_ttft_ms": 662.619,
+          "p99_ttft_ms": 662.619,
+          "avg_total_processing_time_ms": 2049.294,
+          "p95_total_processing_time_ms": 1893.198,
+          "p99_total_processing_time_ms": 1893.198,
+          "avg_cost_usd": 0.0,
+          "avg_realtime_factor": 0.0,
+          "no_ground_truth_samples": 0.0
+        },
+        "rank_score": 59.6275
+      }
+    ],
+    "results_path": "/Users/bytedance/cs/agent_evaluator/eval/results/stt_eval_run_b1210ce625db.json"
+  },
+  "samples": [
+    {
+      "sample_id": "real_001",
+      "provider": "openai_whisper",
+      "audio_path": "eval/sample_audio/test_1.m4a",
+      "ground_truth": "hello world this is a speech recognition benchmark demo",
+      "predicted_transcript": "Hello World! This is a speech recognition benchmark demo.",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 0.0,
+        "cer": 0.0,
+        "accuracy": 1.0,
+        "proxy_text_score": 1.0,
+        "time_to_first_token_ms": 662.619,
+        "total_processing_time_ms": 1893.198,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "unknown",
+        "noise_level": "unknown",
+        "format": "m4a",
+        "scenario": "dictation",
+        "source": "self_recorded",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    },
+    {
+      "sample_id": "real_002",
+      "provider": "openai_whisper",
+      "audio_path": "eval/sample_audio/test2.m4a",
+      "ground_truth": "a second test demo",
+      "predicted_transcript": "어 세컨 테스트 데모.",
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "metrics": {
+        "wer": 1.0,
+        "cer": 1.0,
+        "accuracy": 0.0,
+        "proxy_text_score": 0.36,
+        "time_to_first_token_ms": 771.887,
+        "total_processing_time_ms": 2205.391,
+        "estimated_cost_usd": 0.0,
+        "realtime_factor": 0.0,
+        "has_ground_truth": 1.0
+      },
+      "metadata": {
+        "accent": "unknown",
+        "noise_level": "unknown",
+        "format": "m4a",
+        "scenario": "dictation",
+        "source": "self_recorded",
+        "ttft_source": "estimated",
+        "has_ground_truth": true
+      }
+    }
+  ]
+}
